@@ -51,6 +51,11 @@ spring:
           predicates: [ "Path=/reporting/**" ]
           filters: [ "StripPrefix=1" ]
           metadata: { name: "El servicio de reportes" }
+        - id: subscription
+          uri: ${SUBSCRIPTION_SERVICE_URL:http://localhost:8086}
+          predicates: [ "Path=/subscription/**" ]
+          filters: [ "StripPrefix=1" ]
+          metadata: { name: "El servicio de suscripciones" }
 
 management:
   endpoints:
