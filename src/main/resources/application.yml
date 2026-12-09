@@ -62,3 +62,9 @@ management:
     web:
       exposure:
         include: health
+
+gateway:
+  crypto:
+    # Llave privada RSA (PKCS#8 en base64) para cifrar el trafico con la web. Vacia: se genera una al arrancar
+    # (la web pide la nueva sola). En produccion con varias instancias del gateway debe ser la misma en todas.
+    private-key: ${GATEWAY_RSA_PRIVATE_KEY:}
