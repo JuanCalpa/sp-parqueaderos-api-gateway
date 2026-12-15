@@ -22,6 +22,8 @@ spring:
             allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
             allowed-headers: "*"
             exposed-headers: "*"
+            # La sesion de la web viaja en una cookie HttpOnly (ver SessionCookieFilter).
+            allow-credentials: true
             max-age: 3600
       default-filters:
         - RemoveRequestHeader=Origin
